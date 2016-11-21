@@ -112,7 +112,7 @@ Content-Length: 420
 [{"date":"2016-11-19","id":1,"temperature_max":12,"temperature_min":9,"name":"Athens","country":"Greece"},{"date":"2016-11-20","id":4,"temperature_max":-3,"temperature_min":2,"name":"Athens","country":"Greece"},{"date":"2016-11-21","id":5,"temperature_max":0,"temperature_min":4,"name":"Athens","country":"Greece"},{"date":"2016-11-22","id":2,"temperature_max":18,"temperature_min":3,"name":"Athens","country":"Greece"}]
 ```
 
-### Endoint `/city`
+### Endpoint `/city`
 #### GET
 It fetches information regarding a city.
 #### Authentication
@@ -136,7 +136,39 @@ URL | Description
 /city?lon=*longtitude*&lat=*latitude* | To search the closest city to the given coordinates
 /city?name=*value*&lon=*longtitude*&lat=*latitude* | To search the closest city having name to the given coordinates
 
-Any other case will return error 400
+Any other case will return a response with status 400.
 
+### Endpoint /city/favourites
+#### GET
+Retrieves all the user's favourite cities
+#### Authentication
+Basic http authentication required
+#### Parameters
+All parameters are provided via url and are optional:
 
-Any other case it will return error 400
+Parameter Name | Type & Format | Description
+------ | ----- | -----
+page | UNSIGNED INTEGER | The page for result pagination
+page_size | UNSIGNED INTEGER | How many results per page required
+
+If only `page` parameter is provided then by befault 10 results will be returned, if only `page_size` parameter provided that the first page will be returned. The page count starts **from 1** and if on `page` parameter is given value 0 error 400 will be returned
+
+#### Example
+> GET /city/favourites?page=1&limit=20
+
+Curl command:
+```
+curl -X GET --user hello:hello -i  'http://localhost:8000/city/favourites?page=1&limit=20'
+```
+
+Sample Response:
+````
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Connection: close
+content-type: application/json
+Date: Mon, 21 Nov 2016 22:10:00 GMT
+Content-Length: 88
+
+[{"id":1,"name":"Athens","country":"Greece"},{"id":3,"name":"Lamia","country":"Greece"}]
+````
