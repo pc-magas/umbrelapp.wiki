@@ -1,0 +1,50 @@
+## General Information
+### Http Headers
+All http request and response headers MUST have:
+```
+Content-type: application/json
+```
+Otherwise Error 400 is displayed
+
+### Http Methods
+Method Name | Case
+---- | ----
+GET | To fetch data from the database
+POST | To add new data from the database
+PATCH | To update existing data from the database
+DELETE | To remove existing data from the database
+
+
+### Http Response codes
+
+The api responds with the following http codes:
+
+RESPONSE CODE | Description
+---- | -----
+400 | It is returned when something wrong with the input data either on http body or from url parameters or wrong headers were provided
+403 | When an action requires http authentication and wrong or no credentials provided
+404 | When an endpoint does not exists or a Http Get action returns no data
+500 | General purpose error code. It covers any other case that is not covered above
+202 | When a new entry is created from the database.
+201 | When an entry is removed or modified from the database.
+200 | For any other non errorous case that is not mentioned above.
+
+## Endpoints
+
+### /weather
+#### GET
+It fetches the forecast of a specified time period.
+#### Authentication
+Not Required
+#### Parameters
+All parameters are provided via url and are optional:
+
+Parameter Name | Type & Format | Description
+------ | ----- | -----
+city_id* | INTEGER | The id of the city
+city_name* | STRING that looks like ^City Name^, ^Country^ | The name and the country of the city
+from_timestamp| Date in format YYYY-MM-DD HH:mm:ss as specified in moment.js | De day we want the weather
+forecast_duration | UNSIGNED INTEGER | How many days the forecast should be displayed
+From the table above only **one** parameter with `*` must be provided. If more that one provided a response with 400 status is returned. Also when you provide `forecast_duration` parameter also must provide `from_timestamp` parameter otherwise a response with 400 status is returned.
+
+
