@@ -172,3 +172,104 @@ Content-Length: 88
 
 [{"id":1,"name":"Athens","country":"Greece"},{"id":3,"name":"Lamia","country":"Greece"}]
 ````
+
+#### POST
+Inserts a city as a favorite.
+
+#### Authentication
+Basic http authentication required
+
+#### Parameters
+The parameter is provided via http body as a JSON.
+
+Parameter Name | Type & Format | Description
+------ | ----- | -----
+city_id | INTEGER | The id of the city
+
+All parameters are required. If not provided it will return error 400 (in case that correct user credentials were provided).
+
+### Example
+> POST /city/favourites
+
+Command
+
+```
+curl -X POST -d'{"city_id":4}' -H "Content-type:application/json" --user hello:hello -i  http://localhost:8000/city/favourites
+```
+
+Sample response for success:
+
+```
+HTTP/1.1 201 Created
+X-Powered-By: Express
+content-type: application/json
+Date: Mon, 21 Nov 2016 22:26:00 GMT
+Connection: keep-alive
+Content-Length: 44
+
+{"message":"The entry sucessfully inserted"}
+```
+
+And if you resent id it will return
+
+```
+HTTP/1.1 500 Internal Server Error
+X-Powered-By: Express
+content-type: application/json
+Date: Mon, 21 Nov 2016 22:27:17 GMT
+Connection: keep-alive
+Content-Length: 38
+
+{"message":"The entry already exists"}
+```
+
+#### DELETE
+Inserts a city as a favorite.
+
+#### Authentication
+Basic http authentication required
+
+#### Parameters
+The parameter is provided via http body as a JSON.
+
+Parameter Name | Type & Format | Description
+------ | ----- | -----
+city_id | INTEGER | The id of the city
+
+All parameters are required. If not provided it will return error 400 (in case that correct user credentials were provided).
+
+
+### Example
+> DELETE /city/favourites
+
+Command
+
+```
+curl -X POST -d'{"city_id":4}' -H "Content-type:application/json" --user hello:hello -i  http://localhost:8000/city/favourites
+```
+
+Sample response for success:
+
+```
+HTTP/1.1 202 Accepted
+X-Powered-By: Express
+content-type: application/json
+Date: Mon, 21 Nov 2016 22:28:58 GMT
+Connection: keep-alive
+Content-Length: 43
+
+{"message":"The entry sucessfully deleted"}
+```
+
+And if you resent id it will return
+
+```
+HTTP/1.1 500 Internal Server Error
+X-Powered-By: Express
+content-type: application/json
+Date: Mon, 21 Nov 2016 22:30:01 GMT
+Connection: keep-alive
+Content-Length: 51
+
+{"message":"There it not such a city as favourite"}
+```
