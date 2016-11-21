@@ -31,7 +31,7 @@ RESPONSE CODE | Description
 
 ## Endpoints
 
-### /weather
+### Endoint `/weather`
 #### GET
 It fetches the forecast of a specified time period.
 #### Authentication
@@ -46,5 +46,70 @@ city_name* | STRING that looks like ^City Name^, ^Country^ | The name and the co
 from_timestamp| Date in format YYYY-MM-DD HH:mm:ss as specified in moment.js | De day we want the weather
 forecast_duration | UNSIGNED INTEGER | How many days the forecast should be displayed
 From the table above only **one** parameter with `*` must be provided. If more that one provided a response with 400 status is returned. Also when you provide `forecast_duration` parameter also must provide `from_timestamp` parameter otherwise a response with 400 status is returned.
+#### Examples
+On the examples the **curl** program is used:
+#### Example 1: Successfull api call without parameters
+
+> GET /weather
+
+Command:
+
+```
+curl -X GET -i http://localhost:8000/weather
+```
+Sample Response:
+
+```
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Connection: close
+content-type: application/json
+Date: Mon, 21 Nov 2016 21:20:09 GMT
+Content-Length: 420
+
+[{"date":"2016-11-19","id":1,"temperature_max":12,"temperature_min":9,"name":"Athens","country":"Greece"},{"date":"2016-11-20","id":4,"temperature_max":-3,"temperature_min":2,"name":"Athens","country":"Greece"},{"date":"2016-11-21","id":5,"temperature_max":0,"temperature_min":4,"name":"Athens","country":"Greece"},{"date":"2016-11-22","id":2,"temperature_max":18,"temperature_min":3,"name":"Athens","country":"Greece"}]
+```
+
+#### Example 2: A successfull api call providing the forecast for 5 days of a specific city (using `city_id`):
+
+> GET /weather?city_id=1&forecast_duration=5&from_timestamp=2016-11-19
+
+Command
+```
+curl -X GET -i http://localhost:8000/weather?city_id=1&forecast_duration=5&from_timestamp=2016-11-19
+```
+
+Sample response
+```
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Connection: close
+content-type: application/json
+Date: Mon, 21 Nov 2016 21:28:33 GMT
+Content-Length: 420
+
+[{"date":"2016-11-19","id":1,"temperature_max":12,"temperature_min":9,"name":"Athens","country":"Greece"},{"date":"2016-11-20","id":4,"temperature_max":-3,"temperature_min":2,"name":"Athens","country":"Greece"},{"date":"2016-11-21","id":5,"temperature_max":0,"temperature_min":4,"name":"Athens","country":"Greece"},{"date":"2016-11-22","id":2,"temperature_max":18,"temperature_min":3,"name":"Athens","country":"Greece"}]
+```
+
+#### Example 2: A successfull api call providing the forecast for 5 days of a specific city (using `city_name`):
 
 
+
+> GET /weather?city_name=Athens&forecast_duration=5&from_timestamp=2016-11-19
+
+Command
+```
+curl -X GET -i http://localhost:8000/weather?city_name=Athens&forecast_duration=5&from_timestamp=2016-11-19
+```
+
+Sample response
+```
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Connection: close
+content-type: application/json
+Date: Mon, 21 Nov 2016 21:28:33 GMT
+Content-Length: 420
+
+[{"date":"2016-11-19","id":1,"temperature_max":12,"temperature_min":9,"name":"Athens","country":"Greece"},{"date":"2016-11-20","id":4,"temperature_max":-3,"temperature_min":2,"name":"Athens","country":"Greece"},{"date":"2016-11-21","id":5,"temperature_max":0,"temperature_min":4,"name":"Athens","country":"Greece"},{"date":"2016-11-22","id":2,"temperature_max":18,"temperature_min":3,"name":"Athens","country":"Greece"}]
+```
