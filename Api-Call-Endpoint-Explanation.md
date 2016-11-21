@@ -119,6 +119,7 @@ It fetches information regarding a city.
 Not Required
 #### Parameters
 All parameters are provided via url and are optional:
+
 Parameter Name | Type & Format | Description
 ------ | ----- | -----
 id | INTEGER | The id of a city
@@ -127,6 +128,7 @@ long | FLOAT | The longtitude GPS Coordinate
 lat | FLOAT | The latitude GPS Coordinate
 
 If parameters needed then it must be given like that:
+
 URL | Description
 ----- | -------
 /city?id=*value* | In order to get a city by its id
