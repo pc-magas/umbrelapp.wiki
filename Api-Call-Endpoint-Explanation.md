@@ -31,7 +31,6 @@ RESPONSE CODE | Description
 200 | For any other non errorous case that is not mentioned above.
 
 ## Endpoints
-
 ### Endoint `/weather`
 #### GET
 It fetches the forecast of a specified time period.
@@ -113,3 +112,29 @@ Content-Length: 420
 [{"date":"2016-11-19","id":1,"temperature_max":12,"temperature_min":9,"name":"Athens","country":"Greece"},{"date":"2016-11-20","id":4,"temperature_max":-3,"temperature_min":2,"name":"Athens","country":"Greece"},{"date":"2016-11-21","id":5,"temperature_max":0,"temperature_min":4,"name":"Athens","country":"Greece"},{"date":"2016-11-22","id":2,"temperature_max":18,"temperature_min":3,"name":"Athens","country":"Greece"}]
 ```
 
+### Endoint `/city`
+#### GET
+It fetches information regarding a city.
+#### Authentication
+Not Required
+#### Parameters
+All parameters are provided via url and are optional:
+Parameter Name | Type & Format | Description
+------ | ----- | -----
+id | INTEGER | The id of a city
+name | STRING that looks like ^City Name^, ^Country^ | The name and the country of the city
+long | FLOAT | The longtitude GPS Coordinate
+lat | FLOAT | The latitude GPS Coordinate
+
+If parameters needed then it must be given like that:
+URL | Description
+----- | -------
+/city?id=*value* | In order to get a city by its id
+/city?name=*value* | In order to search for a city having this name
+/city?lon=*longtitude*&lat=*latitude* | To search the closest city to the given coordinates
+/city?name=*value*&lon=*longtitude*&lat=*latitude* | To search the closest city having name to the given coordinates
+
+Any other case will return error 400
+
+
+Any other case it will return error 400
