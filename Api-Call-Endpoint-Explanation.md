@@ -40,7 +40,7 @@ Not Required
 All parameters are provided via url and are optional:
 
 Parameter Name | Type & Format | Description
------- | ----- | -----
+---- | ---- | ----
 city_id* | INTEGER | The id of the city
 city_name* | STRING that looks like ^City Name^, ^Country^ | The name and the country of the city
 from_timestamp| Date in format YYYY-MM-DD HH:mm:ss as specified in moment.js | De day we want the weather
