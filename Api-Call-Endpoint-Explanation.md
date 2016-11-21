@@ -92,7 +92,7 @@ Content-Length: 420
 [{"date":"2016-11-19","id":1,"temperature_max":12,"temperature_min":9,"name":"Athens","country":"Greece"},{"date":"2016-11-20","id":4,"temperature_max":-3,"temperature_min":2,"name":"Athens","country":"Greece"},{"date":"2016-11-21","id":5,"temperature_max":0,"temperature_min":4,"name":"Athens","country":"Greece"},{"date":"2016-11-22","id":2,"temperature_max":18,"temperature_min":3,"name":"Athens","country":"Greece"}]
 ```
 
-#### Example 2: A successfull api call providing the forecast for 5 days of a specific city (using `city_name`):
+#### Example 3: A successful api call providing the forecast for 5 days of a specific city (using `city_name`):
 
 > GET /weather?city_name=Athens&forecast_duration=5&from_timestamp=2016-11-19
 
